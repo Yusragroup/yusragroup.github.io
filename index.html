@@ -155,6 +155,30 @@ input,textarea,select{font:inherit;padding:12px 14px;border:1px solid var(--line
 .callbar{display:none}
 @media(max-width:900px){body{padding-bottom:70px}.callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:25;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--ink);border-top:1px solid #1f2b25}.cb{flex:1;text-align:center;padding:13px 8px;border-radius:4px;font-weight:600;font-size:14px;color:#fff;border:1px solid #cfd6cf;white-space:nowrap}.cb{display:flex;align-items:center;justify-content:center;gap:8px}.cb.call{flex:1;background:transparent;border-color:#cfd6cf}.cb.wa{flex:1.5;background:#1c9a4f;border-color:#1c9a4f;font-size:15px;animation:wapulse 2.6s infinite}}
 @media(max-width:900px){.hero{background:linear-gradient(180deg,rgba(7,11,9,.8),rgba(7,11,9,.55) 60%,rgba(7,11,9,.7)),var(--hero) 76% center/cover no-repeat,#070b09}}
+.mq{overflow:hidden;background:var(--card);border-block:1px solid var(--line);padding:20px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mqt{display:flex;width:max-content;animation:mq 42s linear infinite}
+.mq:hover .mqt{animation-play-state:paused}
+.mqt button{flex:none;display:flex;align-items:center;background:none;border:0;padding:0 clamp(18px,3vw,40px) 0 0;font:500 clamp(16px,2vw,22px) Inter,system-ui,sans-serif;color:var(--mute);cursor:pointer;white-space:nowrap}
+.mqt button::before{content:'';flex:none;width:6px;height:6px;margin-right:clamp(18px,3vw,40px);border-radius:50%;background:var(--green);opacity:.7}
+.mqt button:hover{color:var(--green-d)}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mqt{animation:none}.mq{overflow-x:auto}}
+@keyframes shine{0%,25%{background-position:100% 0}75%,100%{background-position:0 0}}
+.hero h1,.hero h1 .g,.sec-h h3,.about h3,.cgrid h3,.offers h3,.stats b{background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shine 6s ease-in-out infinite}
+.hero h1{background-image:linear-gradient(110deg,#fff 40%,#c9f58f 50%,#fff 60%);text-shadow:none;filter:drop-shadow(0 4px 18px rgba(0,0,0,.55))}
+.hero .wrap>h1{animation:rise .7s cubic-bezier(.2,.7,.2,1) both,shine 6s ease-in-out .9s infinite}
+.hero h1 .g{background-image:linear-gradient(110deg,#74bb35 40%,#f4ffe0 50%,#74bb35 60%);animation-delay:.9s}
+.sec-h h3,.about h3,.cgrid h3{background-image:linear-gradient(110deg,var(--text) 40%,#6fb62f 50%,var(--text) 60%)}
+.offers h3{background-image:linear-gradient(110deg,#fff 40%,#9be05a 50%,#fff 60%)}
+.stats b{background-image:linear-gradient(110deg,#5a9a2a 40%,#eaffcf 50%,#5a9a2a 60%)}
+@media (prefers-reduced-motion:reduce){.hero h1,.hero .wrap>h1,.hero h1 .g,.sec-h h3,.about h3,.cgrid h3,.offers h3,.stats b{animation:none}}
+.mqt button{background-image:linear-gradient(110deg,var(--mute) 40%,#5aa02a 50%,var(--mute) 60%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:shine 4s ease-in-out infinite;animation-delay:calc(var(--i,0)*-.5s)}
+.mqt button:hover{background-image:linear-gradient(var(--green-d),var(--green-d));animation:none}
+@media (prefers-reduced-motion:reduce){.mqt button{animation:none}}
+.hero::before{content:'';display:block;position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#000 0%,#000 26%,rgba(0,0,0,0) 60%),var(--hero) 62% 45%/cover no-repeat;filter:brightness(1.4) contrast(1.4) saturate(1.2);opacity:.75;mix-blend-mode:screen;-webkit-mask:linear-gradient(180deg,transparent,#000 50%,transparent) 0 0/100% 40% no-repeat;mask:linear-gradient(180deg,transparent,#000 50%,transparent) 0 0/100% 40% no-repeat;animation:scan 6s ease-in-out infinite alternate}
+@keyframes scan{from{-webkit-mask-position:0 -10%;mask-position:0 -10%}to{-webkit-mask-position:0 110%;mask-position:0 110%}}
+@media(max-width:900px){.hero::before{background:linear-gradient(90deg,#000 0%,rgba(0,0,0,0) 35%),var(--hero) 76% center/cover no-repeat;opacity:.5}}
+@media (prefers-reduced-motion:reduce){.hero::before{animation:none;display:none}}
 footer{background:var(--ink);color:#aeb8b0;text-align:center;padding:24px;font-size:14px}
 @media(max-width:900px){.nav img{height:60px}.nav .btn{padding:10px 14px;font-size:12px}.nav{height:80px;gap:12px}.hero{min-height:620px}.links,.phone{display:none}.nav{justify-content:space-between}.nav .btn{margin-left:auto}.about,.cgrid{grid-template-columns:1fr}.hero>svg{width:100%;height:50%;opacity:.5}}
 </style>
@@ -180,6 +204,8 @@ footer{background:var(--ink);color:#aeb8b0;text-align:center;padding:24px;font-s
 <div class="cta"><a class="btn" href="#contact">Request a quote</a><a class="btn ghost" href="https://wa.me/8801623488776" target="_blank" rel="noopener"><svg class="wi" aria-hidden="true"><use href="#wa"/></svg>WhatsApp us</a></div>
 <div class="badges"><span>Quality Assured</span><span>Expert Team</span><span>On-Time Delivery</span></div>
 </div></div>
+
+<div class="mq" role="region" aria-label="Our services"><div class="mqt" id="mqt"></div></div>
 
 <section id="services"><div class="wrap">
 <div class="sec-h"><small>What do you need?</small><h3>Our Core Services</h3><p class="hint">Tap a service to request a quote for it.</p></div>
@@ -295,6 +321,8 @@ ccq.addEventListener('keydown',function(e){if(e.key==='Enter')e.preventDefault()
 document.addEventListener('click',function(e){if(!e.target.closest('#cc'))ccClose()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ccl.hidden){ccClose();ccb.focus()}});
 setCC(CC[0]);
+var MQ=['Construction','Engineering','HVAC','Electrical','Plumbing','Interior Design','Painting','Materials Supply'],mqt=document.getElementById('mqt');
+for(var k=0;k<4;k++)MQ.forEach(function(nm,i){var b=document.createElement('button');b.type='button';b.textContent=nm;b.title='Request a quote for '+nm;b.style.setProperty('--i',i);if(k>0){b.tabIndex=-1;b.setAttribute('aria-hidden','true')}b.addEventListener('click',function(){cards[i].click()});mqt.appendChild(b)});
 var BREVO_URL='https://07f10c08.sibforms.com/serve/MUIFADSRqC3AIC_vXBvHtRFlAYhCv1OKVcfi7GsWuIuXwsdZqhdZT8JKeE9CvvX447y-Ka-KlLIBljrSyWbtk4FGRBZ4atKmo3ffIw6ZH7ap9hJUI-lAQ1z4oV1keUrP7DP3KRNQIyIApNq3W30xgg47w_2eOpDN9pVXlWmmRGqWbzKinii7uR2zVngJv0BNZvpoHp-hu91cx4NrEA==';
 document.getElementById('of2').addEventListener('submit',function(e){e.preventDefault();
 if(offh.value)return;
